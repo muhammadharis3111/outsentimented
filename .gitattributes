@@ -1,0 +1,5 @@
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.joblib binary
+*.safetensors binary

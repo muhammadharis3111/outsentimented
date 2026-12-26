@@ -1,0 +1,6 @@
+[
+  {"model":"TF-IDF + LR","truth":"neutral","predicted":"positive","row":232,"excerpt":"The increase range will vary up to 10 % .","analysis":"The directional cue is insufficient to identify financial benefit. The model assigns 0.9813 confidence despite missing the annotated neutral interpretation."},
+  {"model":"BERT-tiny","truth":"positive","predicted":"neutral","row":54,"excerpt":"After the takeover ... second largest rental services provider ...","analysis":"Market-position improvement is implicit rather than an explicit earnings increase. The model misses that contextual benefit with 0.9553 confidence. The lexical model also misses this record."},
+  {"model":"BERT-tiny","truth":"negative","predicted":"positive","row":9,"excerpt":"However , the net sales declined ...","analysis":"The model reverses an explicit decline in sales, predicting positive at 0.5258 confidence. This is a direction-sensitive failure that would weaken negative-news triage."},
+  {"model":"TF-IDF + LR","truth":"neutral","predicted":"negative","row":6,"excerpt":"... operating profit totaled EUR 20.5 mn .","analysis":"A reported level without a comparison is annotated neutral. The negative prediction at 0.4956 confidence indicates that financial vocabulary alone does not establish direction."}
+]

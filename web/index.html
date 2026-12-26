@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164f3d">
+  <meta name="description" content="Compare financial sentence sentiment with locally trained BERT and TF-IDF models.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+  <title>OutSentimented · Financial sentiment lab</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="OutSentimented home"><span class="brand-mark" aria-hidden="true">OS</span>OutSentimented<span class="brand-divider">/</span><span class="brand-subtitle">Financial sentiment lab</span></a>
+    <span class="status" id="connection-status" role="status"><span class="status-dot"></span><span id="connection-text">Connecting…</span></span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">READ THE SENTIMENT BEHIND THE SENTENCE</p>
+      <h1 id="page-title">Financial language.<br><em>A second perspective.</em></h1>
+      <p class="intro-copy">Enter a financial sentence. Compare how a compact BERT and a lexical baseline read its sentiment, side by side.</p>
+    </section>
+    <div class="workspace">
+      <section class="input-panel" aria-labelledby="input-title">
+        <div class="section-heading"><h2 id="input-title"><span class="step">01</span>Your sentence</h2><span class="quiet">English · financial text</span></div>
+        <form id="analyze-form">
+          <label for="sentence">What would you like to analyze?</label>
+          <textarea id="sentence" name="sentence" maxlength="2000" rows="6" placeholder="e.g. Operating profit increased from the previous year." required aria-describedby="input-hint character-count"></textarea>
+          <div class="input-meta"><span id="input-hint">One sentence works best. BERT reads up to 128 tokens.</span><span id="character-count">0 / 2,000</span></div>
+          <div class="form-actions"><button type="submit" class="primary-button" id="analyze-button" disabled><span id="button-label">Analyze sentiment</span><span aria-hidden="true">↗</span></button><button type="button" class="text-button" id="clear-button">Clear</button></div>
+          <p class="error" id="error-message" role="alert" hidden></p>
+        </form>
+        <div class="examples"><p class="eyebrow">OR TRY A FINANCIAL HEADLINE</p><div class="example-list"><button type="button" class="example" data-example="Operating profit increased from the previous year."><span>01</span>Profit growth<span aria-hidden="true">↗</span></button><button type="button" class="example" data-example="The company reported a significant decline in revenue and a net loss."><span>02</span>Revenue decline<span aria-hidden="true">↗</span></button><button type="button" class="example" data-example="The company published its annual report on Tuesday."><span>03</span>Company update<span aria-hidden="true">↗</span></button></div></div>
+      </section>
+      <section class="results-panel" aria-labelledby="results-title" aria-busy="false">
+        <div class="section-heading"><h2 id="results-title"><span class="step">02</span>Model perspectives</h2><span class="quiet" id="timing">Ready when you are</span></div>
+        <div id="empty-state" class="empty-state"><span class="empty-mark" aria-hidden="true">− &nbsp; = &nbsp; +</span><h3>One sentence. Two readings.</h3><p>Your results will appear here.<br>Try your own text or start with a sample.</p></div>
+        <div id="result-content" hidden>
+          <p class="analyzed-label eyebrow">ANALYZED SENTENCE</p><blockquote id="analyzed-sentence"></blockquote>
+          <div class="model-grid">
+            <article class="model-card" id="bert-card"><div class="model-heading"><h3>BERT-tiny</h3><span class="model-kind">Transformer</span></div><p class="prediction" id="bert-label">—</p><div class="confidence-row"><span>Confidence</span><strong id="bert-confidence">—</strong></div><meter id="bert-meter" min="0" max="1" value="0" aria-label="BERT confidence"></meter><p class="model-note">Fine-tuned on financial sentences</p></article>
+            <article class="model-card" id="baseline-card"><div class="model-heading"><h3>TF-IDF + LR</h3><span class="model-kind">Baseline</span></div><p class="prediction" id="baseline-label">—</p><div class="confidence-row"><span>Confidence</span><strong id="baseline-confidence">—</strong></div><meter id="baseline-meter" min="0" max="1" value="0" aria-label="Baseline confidence"></meter><p class="model-note">Learned financial word patterns</p></article>
+          </div>
+          <div class="agreement"><span class="agreement-symbol" id="agreement-symbol" aria-hidden="true">=</span><div><h3 id="agreement-title"></h3><p id="agreement-detail"></p></div></div>
+          <p class="result-caveat">Confidence is an uncalibrated model score, not a guarantee of correctness. Different model scores are not directly comparable.</p>
+        </div>
+        <p class="sr-only" id="result-announcement" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <details class="study-notes"><summary>About the models &amp; measured results<span aria-hidden="true">+</span></summary><div class="study-content"><p>Both models were trained on Financial PhraseBank (75% annotator agreement) with separate training, validation and test splits. Results below use the same 518 held-out sentences.</p><div class="table-wrap"><table><caption class="sr-only">Held-out model comparison</caption><thead><tr><th scope="col">Model</th><th scope="col">Test accuracy</th><th scope="col">Macro F1</th></tr></thead><tbody><tr><th scope="row">BERT-tiny</th><td>83.59%</td><td>0.7623</td></tr><tr><th scope="row">TF-IDF + logistic regression</th><td>84.94%</td><td>0.8013</td></tr></tbody></table></div><p>The baseline leads on this split. A single dataset split does not establish a general ranking. Predictions may be wrong for unfamiliar language, irony or ambiguous financial events.</p></div></details>
+    <footer><p><strong>OutSentimented</strong> · MGT488 Advanced Deep Learning</p><p>Local inference · Human review required · Not investment advice</p></footer>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript in your browser to use the sentence analyzer.</p></noscript>
+</body>
+</html>

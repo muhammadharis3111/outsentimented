@@ -1,0 +1,31 @@
+{
+  "verified_utc": "2026-12-20T13:17:10.738209+00:00",
+  "tests": ".....                                                                    [100%]\n5 passed in 3.61s",
+  "notebook_executed_code_cells": 8,
+  "notebook_errors": 0,
+  "report_pages": 6,
+  "slides": 12,
+  "native_chart_workbooks": 5,
+  "speaker_notes_verified": true,
+  "code_comments_and_docstrings": 0,
+  "visual_review": "All six final report pages and twelve authored slide renders inspected; no clipping or overlap observed. PowerPoint desktop execution was not tested.",
+  "test_protocol": "One held-out evaluation after timestamped validation selection. No post-test parameter tuning.",
+  "model_scope_change": "BERT-tiny / PyTorch / CPU replaces proposed BERT-base / KerasHub. BERT-base untrained.",
+  "file_sha256": {
+    "reports/OutSentimented_Final_Report.pdf": "24a1a5ba0b3e663c67a9185d42299577189a9d09f14380db7a40c859081f1ea9",
+    "reports/OutSentimented_Defense.pptx": "c14e0fd76cf38bfc02536741673303556048a00ace920519d82b75fe4c396a8e",
+    "notebooks/02_final_experiments.ipynb": "79441e011cf1de6b746de79d740887bc9adcc2b91ce625a4ba2174f0a60b6971",
+    "artifacts/models/bert_frozen/model.safetensors": "2405b6816514069b11d22525e74d14d14d356190771b633ed33b3c73115a4853",
+    "artifacts/models/bert_lr2e-5/model.safetensors": "6979f75cace00c7df73dccecf4409ce0b9674cf180dc2d8dbc2569431e651e4b",
+    "artifacts/models/bert_lr1e-4/model.safetensors": "7ce0e246b997451d40208f59be959300915514a91d1546e7c7a5b8c22a675990",
+    "artifacts/models/baseline.joblib": "352379517326befcd5e5115c1678aa19891989be45bb8400f1d919d59ae3b224"
+  },
+  "published": false,
+  "lms_submitted": false,
+  "eda_reexecuted_without_errors": true,
+  "original_artifacts_byte_preserved": [
+    "notebooks/01_financial_phrasebank_eda.ipynb",
+    "reports/OutSentimented_Week_8_Proposal.pdf",
+    "reports/OutSentimented_Week_8_Proposal.docx"
+  ]
+}

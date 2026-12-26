@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "outsentimented"
-version = "0.1.0"
-description = "Week 8 project package for financial news sentiment intelligence"
+version = "0.2.0"
+description = "Reproducible lexical and compact BERT financial sentiment experiments"
 readme = "README.md"
 requires-python = ">=3.10,<3.11"
 license = { file = "LICENSE" }

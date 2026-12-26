@@ -1,5 +1,40 @@
 # OutSentimented Project Handoff
 
+## GitHub integration and Streamlit - 26 December 2026
+
+The final local deliverables are being integrated into main at the owner's
+request. `deploy/streamlit_app.py` reuses the saved classifiers through
+SentimentService. `deploy/requirements.txt` defines the Cloud runtime; use
+Python 3.11 and the main branch. Selected deployment checkpoints are tracked
+explicitly; unused trials, datasets, predictions, and environments stay ignored.
+See deploy/README.md and MODEL_NOTICE.md. All 16 tests pass locally, including
+real Streamlit inference, blank input, and clearing stale results. Cloud
+deployment requires signing in at share.streamlit.io; no live URL is claimed.
+
+The notes below describe historical local states and may predate integration.
+
+## Lab-final web app - 25 December 2026
+
+A local browser interface now wraps the existing saved classifiers. Start it by double-clicking `Start OutSentimented.command`, or run `.venv-train/bin/python scripts/web_app.py --open` from the project root. Default URL: `http://127.0.0.1:8000`; `--port` selects another port. Keep the terminal open; Ctrl+C stops the server.
+
+Implementation: `src/outsentimented/web.py` serves only the three files under `web/` and the health/analyze endpoints, using the Python standard library. Models load once; inference is serialized. The app needs no additional dependencies or internet connection on this Mac. It compares the real BERT and baseline labels/confidence, supports sample inputs, clears stale results, and handles invalid input and connection errors. It does not change training, checkpoints, held-out results, or the existing 12-slide deck. `tests/test_web.py` covers HTTP delivery, real-model predictions and invalid requests.
+
+The lab instructions supplied on 25 December require a presentation of at most 12 slides plus a running web app or app. No report or backend-code submission is required. The existing report remains optional supporting material.
+
+## Final completion update - 20 December 2026
+
+The Week 8 history below is preserved. The current local branch is `final-local-experiments`; final work has not been pushed, published or submitted.
+
+Milestones 2-4 now have actual local deliverables: eight fitted TF-IDF/LR validation trials, two full pretrained BERT-tiny fine-tuning trials, a frozen-encoder ablation, saved best weights, a frozen selection manifest, held-out evaluation, curves/confusions/error review, an executed final notebook, offline CLI demo, six-page IEEE-style final report and twelve-slide editable defense deck with notes.
+
+Measured test accuracy / macro F1: majority 0.6216 / 0.2556; TF-IDF/LR 0.8494 / 0.8013; BERT-tiny 0.8359 / 0.7623. The selected BERT is learning rate 1e-4, epoch 8. Its negative recall is 0.5079 versus LR 0.6508. Paired bootstrap neural-minus-LR F1 CI95 is [-0.0868, 0.0039]; it includes zero. Do not claim conclusive superiority or live financial utility.
+
+Explicit scope change: the original KerasHub BERT-base proposal was replaced by a compact pretrained BERT implemented with PyTorch 2.5.1. TensorFlow 2.21.0 imported but exposed only CPU; PyTorch MPS was unavailable in this execution environment. All completed neural experiments used CPU, four threads and seed 42. BERT-base is still untrained. The original `.venv` is preserved; `.venv-train` contains the validated training environment. See requirements-train.txt and requirements-lock.txt.
+
+Start with README.md and artifacts/metrics/verification.json. Weights are local under artifacts/models; predictions and upstream weights remain ignored. Do not rerun model selection against the delivered test results. Use OUTSENTIMENTED_ARTIFACTS with a fresh study directory for reproduction. Team members must review the implementation, understand the defense and follow institutional disclosure rules for AI assistance. No human contribution history is invented.
+
+---
+
 This handoff records the verified Week 8 state and the safest path to continue the project. Milestone 1 is complete. The next work should begin with the Week 12 baseline and local TensorFlow environment validation; no trained-model result currently exists.
 
 ## Current Project State

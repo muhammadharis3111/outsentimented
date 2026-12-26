@@ -1,0 +1,10 @@
+{
+  "name": "bert_lr1e-4",
+  "lr": 0.0001,
+  "encoder_frozen": false,
+  "best_epoch": 8,
+  "validation_macro_f1": 0.7673882559705283,
+  "seconds": 113.55618262500502,
+  "parameters": 4386307,
+  "trainable_parameters": 4386307
+}

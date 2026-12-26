@@ -1,0 +1,14 @@
+{
+  "config": {
+    "ngram_range": [
+      1,
+      1
+    ],
+    "C": 4.0,
+    "class_weight": "balanced",
+    "min_df": 2,
+    "max_features": 20000
+  },
+  "validation_macro_f1": 0.8113602458011977,
+  "search_seconds": 1.4355171248316765
+}

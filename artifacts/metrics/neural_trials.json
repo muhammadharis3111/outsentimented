@@ -1,0 +1,32 @@
+[
+  {
+    "name": "bert_lr2e-5",
+    "lr": 2e-05,
+    "encoder_frozen": false,
+    "best_epoch": 7,
+    "validation_macro_f1": 0.4413116513461808,
+    "seconds": 93.57372291688807,
+    "parameters": 4386307,
+    "trainable_parameters": 4386307
+  },
+  {
+    "name": "bert_lr1e-4",
+    "lr": 0.0001,
+    "encoder_frozen": false,
+    "best_epoch": 8,
+    "validation_macro_f1": 0.7673882559705283,
+    "seconds": 113.55618262500502,
+    "parameters": 4386307,
+    "trainable_parameters": 4386307
+  },
+  {
+    "name": "bert_frozen",
+    "lr": 0.001,
+    "encoder_frozen": true,
+    "best_epoch": 6,
+    "validation_macro_f1": 0.3934562211981567,
+    "seconds": 63.90382916596718,
+    "parameters": 4386307,
+    "trainable_parameters": 387
+  }
+]

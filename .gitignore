@@ -10,3 +10,12 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 reports/rendered*/
+.venv-train/
+artifacts/models/
+artifacts/pretrained/
+artifacts/predictions/
+artifacts/build/
+.chart-data-*/
+artifacts/reproduction*/
+.streamlit/secrets.toml
+.venv-streamlit/

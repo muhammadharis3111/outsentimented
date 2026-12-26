@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-12-20T09:09:33.263741+00:00",
+  "split_sha256": {
+    "train.csv": "5d74382af094ca848d9e4a070300b24888d96a139bcdec81dafd912fc949aae5",
+    "validation.csv": "7152e8ec4a6c1199ae2f608ee84be55a53e2dadcbf3684d92b89a170b6e2c173",
+    "test.csv": "1eb29fc7ffa7187490c9667c9c0a23c6c39914c82d1dca6e3b3c8141c150d4ea"
+  },
+  "protocol": "Train-only fitting; validation macro F1 selection; no train+validation refit; test opened only in evaluate().",
+  "python": "3.10.11",
+  "platform": "macOS-15.7.7-arm64-arm-64bit",
+  "torch": "2.5.1",
+  "device": "cpu",
+  "threads": 4,
+  "seed": 42,
+  "neural": {
+    "name": "bert_lr1e-4",
+    "lr": 0.0001,
+    "encoder_frozen": false,
+    "best_epoch": 8,
+    "validation_macro_f1": 0.7673882559705283,
+    "seconds": 113.55618262500502,
+    "parameters": 4386307,
+    "trainable_parameters": 4386307
+  }
+}
